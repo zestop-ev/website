@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zestop 趣停｜電動車充電行程規劃</title>
+  <meta name="description" content="Zestop（趣停）：最快找到想去的充電站，AI 幫你排好長途充電與熱點。社群最新美食、咖啡、景點、限時活動不漏接。一鍵 Google 地圖，各車型用 CarPlay 導航。" />
+  <link rel="icon" href="assets/Zestop_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1b2433;
+      --ink-soft: #3d4654;
+      --muted: #6b7380;
+      --paper: #f7f4ef;
+      --paper-deep: #ebe6dc;
+      --line: rgba(27, 36, 51, 0.12);
+      --accent: #ff500a;
+      --accent-mid: #fab102;
+      --accent-end: #96fa19;
+      --grad: linear-gradient(115deg, #ff500a 0%, #ff7a06 28%, #fab102 52%, #c7e213 78%, #96fa19 100%);
+      --max: 68rem;
+      --pad: clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Noto Sans TC", system-ui, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      background:
+        radial-gradient(ellipse 90% 60% at 80% -10%, rgba(255, 80, 10, 0.16), transparent 55%),
+        radial-gradient(ellipse 70% 50% at 0% 20%, rgba(150, 250, 25, 0.12), transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(250, 177, 2, 0.1), transparent 45%),
+        var(--paper);
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; }
+    .wrap { width: min(100% - 2 * var(--pad), var(--max)); margin-inline: auto; }
+
+    .lang-en { display: none; }
+    html[lang="en"] .lang-zh { display: none; }
+    html[lang="en"] .lang-en { display: revert; }
+    html[lang="en"] body { font-family: "Noto Sans TC", "Segoe UI", system-ui, sans-serif; }
+
+    /* Nav */
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(247, 244, 239, 0.82);
+      border-bottom: 1px solid var(--line);
+    }
+    .top-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.55rem 0;
+    }
+    .top-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.3rem;
+      text-decoration: none;
+      width: min(7rem, 30vw);
+    }
+    .top-brand img {
+      display: block;
+      flex: none;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 944 / 435;
+    }
+    /* Same left edge and width as the logo above it: the text is stretched to the logo's width. */
+    .top-tagline {
+      display: block;
+      flex: none;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 200 / 18;
+      margin-top: 0.15rem;
+      color: var(--muted);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .lang-btn, .btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lang-btn {
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.4rem 0.55rem;
+      border-radius: 999px;
+    }
+    .lang-btn[aria-pressed="true"] {
+      color: var(--ink);
+      background: rgba(27, 36, 51, 0.06);
+    }
+    .btn {
+      border-radius: 999px;
+      padding: 0.7rem 1.2rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      color: #fff;
+      background: var(--ink);
+      box-shadow: 0 10px 28px rgba(27, 36, 51, 0.18);
+    }
+    .btn-ghost {
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--line);
+    }
+
+    /* Hero: one composition, brand first */
+    .hero {
+      position: relative;
+      min-height: min(92vh, 54rem);
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .hero-glow {
+      position: absolute;
+      inset: -10% -5% auto;
+      height: 70%;
+      background: var(--grad);
+      opacity: 0.22;
+      filter: blur(48px);
+      z-index: -1;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    @keyframes drift {
+      from { transform: translate(-2%, 0) scale(1); }
+      to { transform: translate(3%, 4%) scale(1.05); }
+    }
+    .hero-inner {
+      padding: clamp(3rem, 12vh, 7rem) 0 clamp(3.5rem, 10vh, 5.5rem);
+      display: grid;
+      gap: 1.75rem;
+      max-width: 40rem;
+    }
+    .hero-logo {
+      width: min(22rem, 88vw);
+      animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .hero h1 {
+      margin: 0;
+      font-family: "Noto Serif TC", serif;
+      font-weight: 700;
+      font-size: clamp(2.1rem, 5.5vw, 3.35rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+    .hero .lead {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+      max-width: 34rem;
+      animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+    }
+    .hero-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    section {
+      padding: clamp(3.5rem, 9vw, 6rem) 0;
+    }
+    .section-kicker {
+      margin: 0 0 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .section-title {
+      margin: 0 0 1.25rem;
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(1.65rem, 3.5vw, 2.25rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .section-lead {
+      margin: 0 0 2rem;
+      color: var(--ink-soft);
+      max-width: 38rem;
+    }
+
+    .pillars {
+      display: grid;
+      gap: 2rem 2.5rem;
+    }
+    @media (min-width: 800px) {
+      .pillars { grid-template-columns: repeat(3, 1fr); }
+    }
+    .pillar h3 {
+      margin: 0 0 0.55rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .pillar p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+    }
+    .pillar-rule {
+      width: 2.5rem;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--grad);
+      margin-bottom: 0.9rem;
+    }
+
+    .feature {
+      border-radius: 1.5rem;
+      padding: clamp(1.75rem, 4vw, 2.75rem);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,255,255,0.4)),
+        var(--paper-deep);
+      border: 1px solid var(--line);
+    }
+    .feature ul {
+      margin: 1.25rem 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+    }
+    .feature li {
+      padding-left: 1.15rem;
+      position: relative;
+      color: var(--ink-soft);
+    }
+    .feature li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: var(--grad);
+    }
+
+    .list-grid {
+      display: grid;
+      gap: 1.5rem 2rem;
+    }
+    @media (min-width: 720px) {
+      .list-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .list-grid h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.05rem;
+    }
+    .list-grid p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+
+    .audience {
+      display: grid;
+      gap: 1.25rem;
+    }
+    @media (min-width: 720px) {
+      .audience { grid-template-columns: repeat(2, 1fr); }
+    }
+    .audience article {
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .audience h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.05rem;
+    }
+    .audience p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+
+    .stance {
+      max-width: 40rem;
+    }
+    .stance p { color: var(--ink-soft); }
+
+    .cta-band {
+      text-align: center;
+      padding-block: clamp(4rem, 12vw, 7rem);
+    }
+    .cta-band .section-title { margin-inline: auto; }
+    .cta-band .section-lead { margin-inline: auto; }
+    .cta-band .hero-cta { justify-content: center; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 2.5rem 0 3rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer .foot-brand {
+      width: 8rem;
+      margin-bottom: 0.75rem;
+      opacity: 0.9;
+    }
+    footer strong {
+      display: block;
+      color: var(--ink);
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    footer p { margin: 0 0 0.65rem; max-width: 40rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="top-brand" href="#top" aria-label="Zestop">
+        <img src="assets/Zestop_logo_nav.svg" alt="Zestop" width="944" height="435" />
+        <svg class="top-tagline" width="200" height="18" viewBox="0 0 200 18" role="img" aria-label="A stop for zest">
+          <text x="0" y="13.8" textLength="200" lengthAdjust="spacing" font-size="16" font-weight="500" fill="currentColor" font-family="'Noto Sans TC', system-ui, sans-serif">A stop for zest</text>
+        </svg>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="lang-btn" id="btn-zh" aria-pressed="true">繁中</button>
+        <button type="button" class="lang-btn" id="btn-en" aria-pressed="false">EN</button>
+        <a class="btn btn-primary" href="#download">
+          <span class="lang-zh">下載 App</span>
+          <span class="lang-en">Download</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <img class="hero-logo" src="assets/Zestop_logo_transparent.svg" alt="Zestop" width="420" height="210" />
+        <h1>
+          <span class="lang-zh">每一次停靠，都值得且好玩</span>
+          <span class="lang-en">Every stop is worth it—and fun.</span>
+        </h1>
+        <p class="lead">
+          <span class="lang-zh">沿路划算的充電站，加上值得逛的店與景點。不綁車廠、不綁充電品牌——把等電接回你的行程。</span>
+          <span class="lang-en">Good-value chargers along your route, plus places worth visiting while you charge. Not locked to one car brand or one network.</span>
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#download">
+            <span class="lang-zh">下載 App（iOS）</span>
+            <span class="lang-en">Download on the App Store</span>
+          </a>
+          <a class="btn btn-ghost" href="#plan">
+            <span class="lang-zh">看看 AI 怎麼排充電</span>
+            <span class="lang-en">See how AI plans charging</span>
+          </a>
+        </div>
+        <p class="hero-note">
+          <span class="lang-zh">充電這 30 分鐘，不用只是等。</span>
+          <span class="lang-en">Don’t just wait while you charge.</span>
+        </p>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="wrap">
+        <p class="section-kicker">
+          <span class="lang-zh">為什麼用 Zestop</span>
+          <span class="lang-en">Why Zestop</span>
+        </p>
+        <h2 class="section-title">
+          <span class="lang-zh">划算、順路、等電有得逛</span>
+          <span class="lang-en">Clear prices. Stops that fit. Something to do.</span>
+        </h2>
+        <div class="pillars">
+          <article class="pillar">
+            <div class="pillar-rule" aria-hidden="true"></div>
+            <h3>
+              <span class="lang-zh">此刻划算</span>
+              <span class="lang-en">Price that applies now</span>
+            </h3>
+            <p class="lang-zh">各家尖離峰、假日、按度或按分鐘的規則，換成「現在適用」的單價。找最近、找最便宜，用最快的速度找到你想去的站。沒有資料就明白標示。</p>
+            <p class="lang-en">Peak hours, holidays, per-kWh or per-minute—shown as the rate that applies right now. Find nearby or cheaper chargers at speed, so you get to the stop you want faster.</p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-rule" aria-hidden="true"></div>
+            <h3>
+              <span class="lang-zh">順路好排</span>
+              <span class="lang-en">Stops that fit the drive</span>
+            </h3>
+            <p class="lang-zh">輸入目的地，AI 幫你排好沿路怎麼充、充多久，並把值得逛的熱點一併排進行程。不用自己開好幾個營運商 App 東拼西湊。</p>
+            <p class="lang-en">Enter a destination and let AI arrange where to charge, how long to stay, and which hotspots fit along the way—without juggling multiple operator apps.</p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-rule" aria-hidden="true"></div>
+            <h3>
+              <span class="lang-zh">等電有得逛</span>
+              <span class="lang-en">Something to do while you charge</span>
+            </h3>
+            <p class="lang-zh">我們持續追社群上最新、最熱門的美食、咖啡、景點與限時活動，盡量不漏接。充電這段時間，剛好拿來逛。</p>
+            <p class="lang-en">We keep up with the latest food, coffee, sights, and limited-time spots trending in social communities—so charging time becomes time well spent.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="plan">
+      <div class="wrap">
+        <div class="feature">
+          <p class="section-kicker">
+            <span class="lang-zh">新功能</span>
+            <span class="lang-en">New</span>
+          </p>
+          <h2 class="section-title">
+            <span class="lang-zh">長途怎麼充？讓 AI 幫你排</span>
+            <span class="lang-en">Long drive? Let AI plan the charge stops</span>
+          </h2>
+          <p class="section-lead lang-zh">告訴 AI 你的目的地與電量，它會自動找出最合適的充電站——連充電時間一併想好，並把社群熱點無縫排進停靠。省錢、省時或好逛，你選方向，細節交給 AI。</p>
+          <p class="section-lead lang-en">Tell AI where you’re going and how much battery you have. It picks the right chargers—including how long to charge—and folds trending hotspots into the stops. You choose the vibe; AI handles the plan.</p>
+          <ul>
+            <li class="lang-zh">AI 自動選站，連充電時間一起規劃</li>
+            <li class="lang-en">AI chooses chargers and plans charging time</li>
+            <li class="lang-zh">熱點與充電停靠一次排好，不用另外東拼西湊</li>
+            <li class="lang-en">Hotspots and charge stops planned together—no extra homework</li>
+            <li class="lang-zh">確認後才加入路線，規劃省時不費力</li>
+            <li class="lang-en">Add to your route only when you’re ready—less effort, more trip</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <p class="section-kicker">
+          <span class="lang-zh">功能</span>
+          <span class="lang-en">Features</span>
+        </p>
+        <h2 class="section-title">
+          <span class="lang-zh">一趟行程，從找站到上車導航</span>
+          <span class="lang-en">From finding a charger to CarPlay</span>
+        </h2>
+        <div class="list-grid">
+          <article>
+            <h3 class="lang-zh">找最近／找最便宜</h3>
+            <h3 class="lang-en">Find nearby / Find cheaper</h3>
+            <p class="lang-zh">用最快的速度找到你想去的充電站，並看懂此刻價格。</p>
+            <p class="lang-en">Get to the charger you want faster—with the price that applies now.</p>
+          </article>
+          <article>
+            <h3 class="lang-zh">地圖模式</h3>
+            <h3 class="lang-en">Map</h3>
+            <p class="lang-zh">瀏覽全台充電站分布與運營商，點站看詳情與此刻價格。</p>
+            <p class="lang-en">Browse chargers across Taiwan and open a station for details and current price.</p>
+          </article>
+          <article>
+            <h3 class="lang-zh">熱點優先</h3>
+            <h3 class="lang-en">Hotspot-first</h3>
+            <p class="lang-zh">社群上最新最熱的美食、咖啡、景點、限時活動，旁邊就能充，盡量不漏接。</p>
+            <p class="lang-en">The latest food, coffee, sights, and limited-time spots from social buzz—with a charger nearby.</p>
+          </article>
+          <article>
+            <h3 class="lang-zh">路徑規劃與沿路熱點</h3>
+            <h3 class="lang-en">Route planning &amp; along-route spots</h3>
+            <p class="lang-zh">多點路線一次排好；沿路充電與社群熱點無縫加進行程。</p>
+            <p class="lang-en">Build a multi-stop route once—chargers and social hotspots fold in along the way.</p>
+          </article>
+          <article>
+            <h3 class="lang-zh">導航</h3>
+            <h3 class="lang-en">Navigation</h3>
+            <p class="lang-zh">一鍵開啟 Google 地圖，各車型再用 CarPlay 上車導航。不綁特定車廠。</p>
+            <p class="lang-en">One tap opens Google Maps; then navigate with CarPlay in whatever you drive. No car-brand lock-in.</p>
+          </article>
+          <article>
+            <h3 class="lang-zh">我的車輛與電量</h3>
+            <h3 class="lang-en">Vehicle &amp; battery</h3>
+            <p class="lang-zh">設定你的車款與目前電量，各品牌都能用來規劃行程。</p>
+            <p class="lang-en">Set your model and battery level—built for every EV brand on the trip.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="who">
+      <div class="wrap">
+        <p class="section-kicker">
+          <span class="lang-zh">適合誰</span>
+          <span class="lang-en">Who it’s for</span>
+        </p>
+        <h2 class="section-title">
+          <span class="lang-zh">為這些駕駛而做</span>
+          <span class="lang-en">Built for these drivers</span>
+        </h2>
+        <div class="audience">
+          <article>
+            <h3 class="lang-zh">長途與連假出遊</h3>
+            <h3 class="lang-en">Long trips and holiday drives</h3>
+            <p class="lang-zh">AI 先幫你排好沿路怎麼充、去哪逛，出發更輕鬆。</p>
+            <p class="lang-en">AI lines up charging and places to visit before you leave.</p>
+          </article>
+          <article>
+            <h3 class="lang-zh">開什麼車都適用</h3>
+            <h3 class="lang-en">Whatever EV you drive</h3>
+            <p class="lang-zh">不綁車廠生態系；重點是你的行程，各車型都能用。</p>
+            <p class="lang-en">Not locked to one car ecosystem—built for every model on the road.</p>
+          </article>
+          <article>
+            <h3 class="lang-zh">想邊充邊逛的人</h3>
+            <h3 class="lang-en">People who browse while charging</h3>
+            <p class="lang-zh">家庭出遊或週末小旅行，充完電順便有地方走走。</p>
+            <p class="lang-en">Families and weekend trips included.</p>
+          </article>
+          <article>
+            <h3 class="lang-zh">不想開好幾個營運商 App</h3>
+            <h3 class="lang-en">Done juggling operator apps</h3>
+            <p class="lang-zh">不用開好幾個營運商 App 才找得到想去的站。規劃省時、不費力。</p>
+            <p class="lang-en">Skip opening several operator apps just to find a charger. Plan once—less time, less hassle.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stance">
+      <div class="wrap stance">
+        <h2 class="section-title">
+          <span class="lang-zh">不綁品牌，行程才是重點</span>
+          <span class="lang-en">Not locked to a brand. Built for the trip.</span>
+        </h2>
+        <p class="lang-zh">Zestop 不綁車廠、不綁單一充電品牌。我們追社群上最新最熱的美食、咖啡、景點與限時活動，並中立呈現此刻價格與站點選項——幫你最快找到想去的站，也讓等電變成值得逛的一站。不是推某一家的樁，是把行程一次排好。</p>
+        <p class="lang-en">Zestop isn’t locked to one automaker or one charging network. We track trending food, coffee, sights, and limited-time spots, and show prices neutrally—so you find the charger you want faster, and waiting becomes a stop worth making.</p>
+      </div>
+    </section>
+
+    <section class="cta-band" id="download">
+      <div class="wrap">
+        <h2 class="section-title">
+          <span class="lang-zh">排下一趟，心裡有譜的路</span>
+          <span class="lang-en">Plan the next drive with fewer surprises</span>
+        </h2>
+        <p class="section-lead">
+          <span class="lang-zh">打開 Zestop，讓 AI 幫你排好充電與熱點。每一次停靠，都值得且好玩。</span>
+          <span class="lang-en">Open Zestop and let AI plan charging and hotspots. A stop for zest.</span>
+        </p>
+        <div class="hero-cta">
+          <!-- Replace href with App Store URL when ready -->
+          <a class="btn btn-primary" href="https://apps.apple.com/" rel="noopener">
+            <span class="lang-zh">前往 App Store 下載</span>
+            <span class="lang-en">Get it on the App Store</span>
+          </a>
+        </div>
+        <p class="hero-note" style="margin-top:1rem">
+          <span class="lang-zh">目前以 iOS 為主；Android 陸續補齊。</span>
+          <span class="lang-en">iOS first; Android coming.</span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <img class="foot-brand" src="assets/Zestop_logo_transparent.svg" alt="Zestop" width="160" height="80" />
+      <strong>
+        <span class="lang-zh">每一次停靠，都值得且好玩。</span>
+        <span class="lang-en">A stop for zest.</span>
+      </strong>
+      <p class="lang-zh">費率與站點資料持續擴充中，目前以主要營運商為主。實際價格與空位請以現場與營運商為準。耗電與充電時間為估算，僅供規劃參考。</p>
+      <p class="lang-en">Station and tariff coverage is expanding and currently focuses on major operators. Always confirm price and availability on site. Battery and charging times are estimates.</p>
+      <p>© Zestop</p>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const btnZh = document.getElementById("btn-zh");
+    const btnEn = document.getElementById("btn-en");
+    function setLang(lang) {
+      root.lang = lang;
+      btnZh.setAttribute("aria-pressed", String(lang === "zh-Hant"));
+      btnEn.setAttribute("aria-pressed", String(lang === "en"));
+      document.title = lang === "en"
+        ? "Zestop | EV charging trip planner for Taiwan"
+        : "Zestop 趣停｜電動車充電行程規劃";
+    }
+    btnZh.addEventListener("click", () => setLang("zh-Hant"));
+    btnEn.addEventListener("click", () => setLang("en"));
+  </script>
+</body>
+</html>

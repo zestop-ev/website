@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700">
+  <title>Zestop logo</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF500A"/>
+      <stop offset="0.25" stop-color="#FF7A06"/>
+      <stop offset="0.5" stop-color="#FAB102"/>
+      <stop offset="0.75" stop-color="#C7E213"/>
+      <stop offset="1" stop-color="#96FA19"/>
+    </linearGradient>
+    
+  </defs>
+  
+  <g transform="translate(233.2 238.0) scale(1.0)" color="#1B2433"><g transform="translate(0 32) scale(0.72)"><path transform="translate(0.0 0) translate(0 100) skewX(0) translate(0 -100) scale(1.15 1)" d="M25.0 25.0H125.0L25.0 175.0H125.0" fill="none" stroke="#1B2433" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(190.5 0) translate(0 100) skewX(0) translate(0 -100) scale(1.15 1)" d="M25.0 100H145.0A60.0 75.0 0 1 0 129.6 150.2" fill="none" stroke="#1B2433" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/></g><path transform="translate(441.9 100) scale(0.5556) translate(-512 -398)" fill="url(#g)" d="M512 893C438.1 798.4 242 562.5 242 398.5A270 270 0 0 1 782 398.5C782 562.5 585.9 798.4 512 893Z"/><g transform="translate(327.8 32) scale(0.72)"><path transform="translate(0.0 0) translate(0 100) skewX(0) translate(0 -100) scale(1.15 1)" d="M105.5 39.4A45.0 37.5 0 1 0 70.0 100A45.0 37.5 0 1 1 34.5 160.6" fill="none" stroke="#FFFFFF" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(179.0 0) translate(0 100) skewX(0) translate(0 -100) scale(1.15 1)" d="M25.0 25.0H95.0M52 -40V137.0A38 38 0 0 0 90 175.0H99.0" fill="none" stroke="#FFFFFF" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(605.9 32) scale(0.72)"><path transform="translate(0.0 0) translate(0 100) skewX(0) translate(0 -100) scale(1.15 1)" d="M25.0 100A70.0 75.0 0 1 1 165.0 100A70.0 75.0 0 1 1 25.0 100Z" fill="none" stroke="#1B2433" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(236.5 0) translate(0 100) skewX(0) translate(0 -100) scale(1.15 1)" d="M25.0 25.0V300M25.0 100A70.0 75.0 0 1 1 165.0 100A70.0 75.0 0 1 1 25.0 100Z" fill="none" stroke="#1B2433" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+</svg>
