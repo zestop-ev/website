@@ -1,14 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+<html lang="zh-Hant"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zestop 趣停｜電動車充電行程規劃</title>
-  <meta name="description" content="Zestop（趣停）：最快找到想去的充電站，AI 幫我排好長途充電與熱點。社群最新美食、咖啡、景點、限時活動不漏接；可篩親子友善、寵物友善。Google 地圖一鍵匯入與導航，各車型用 CarPlay。" />
-  <link rel="icon" href="assets/Zestop_logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <meta name="description" content="Zestop（趣停）：最快找到想去的充電站，AI 幫我排好長途充電與熱點。社群最新美食、咖啡、景點、限時活動不漏接；可篩親子友善、寵物友善。Google 地圖一鍵匯入與導航，各車型用 CarPlay。">
+  <link rel="icon" href="assets/Zestop_logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;700&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       --ink: #1b2433;
@@ -452,12 +451,21 @@
       }
     }
   </style>
-</head>
+<style id="kortex-button-styles">
+    @keyframes kortex-spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes kortex-shake {
+      0%, 100% { transform: translateX(0); }
+      10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+      20%, 40%, 60%, 80% { transform: translateX(4px); }
+    }
+  </style></head>
 <body>
   <header class="top">
     <div class="wrap top-inner">
       <a class="top-brand" href="#top" aria-label="Zestop">
-        <img src="assets/Zestop_logo_nav.svg" alt="Zestop" width="944" height="435" />
+        <img src="assets/Zestop_logo_nav.svg" alt="Zestop" width="944" height="435">
         <svg class="top-tagline" width="200" height="18" viewBox="0 0 200 18" role="img" aria-label="A stop for zest">
           <text x="0" y="13.8" textLength="200" lengthAdjust="spacing" font-size="16" font-weight="500" fill="currentColor" font-family="'Noto Sans TC', system-ui, sans-serif">A stop for zest</text>
         </svg>
@@ -465,7 +473,7 @@
       <div class="top-actions">
         <button type="button" class="lang-btn" id="btn-zh" aria-pressed="true">繁中</button>
         <button type="button" class="lang-btn" id="btn-en" aria-pressed="false">EN</button>
-        <a class="btn btn-primary" href="#download">
+        <a class="btn btn-primary" href="https://apps.apple.com/tw/app/zestop/id6832481196" rel="noopener">
           <span class="lang-zh">下載 App</span>
           <span class="lang-en">Download</span>
         </a>
@@ -477,17 +485,17 @@
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="wrap hero-inner">
-        <img class="hero-logo" src="assets/Zestop_logo_transparent.svg" alt="Zestop" width="420" height="210" />
+        <img class="hero-logo" src="assets/Zestop_logo_transparent.svg" alt="Zestop" width="420" height="210">
         <h1>
           <span class="lang-zh">每一次停靠，都值得且好玩</span>
           <span class="lang-en">Every stop is worth it—and fun.</span>
         </h1>
         <p class="lead">
-          <span class="lang-zh">沿路划算的充電站，加上值得逛的店與景點。不綁車廠、不綁充電品牌——把等電接回你的行程。</span>
+          <span class="lang-zh">沿路划算、順路的充電站，加上值得逛的店與景點。不綁車廠、不綁充電品牌——把充電無縫整合進你的行程。一個真正專注於充電規劃的App。</span>
           <span class="lang-en">Good-value chargers along your route, plus places worth visiting while you charge. Not locked to one car brand or one network.</span>
         </p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#download">
+          <a class="btn btn-primary" href="https://apps.apple.com/tw/app/zestop/id6832481196" rel="noopener">
             <span class="lang-zh">下載 App（iOS）</span>
             <span class="lang-en">Download on the App Store</span>
           </a>
@@ -510,7 +518,7 @@
           <span class="lang-en">Why Zestop</span>
         </p>
         <h2 class="section-title">
-          <span class="lang-zh">划算、順路、等電有得逛</span>
+          <span class="lang-zh">划算、順路、等充電有得逛</span>
           <span class="lang-en">Clear prices. Stops that fit. Something to do.</span>
         </h2>
         <div class="pillars">
@@ -520,7 +528,7 @@
               <span class="lang-zh">此刻划算</span>
               <span class="lang-en">Price that applies now</span>
             </h3>
-            <p class="lang-zh">各家尖離峰、假日、按度或按分鐘的規則，換成「現在適用」的單價。找最近、找最便宜，用最快的速度找到你想去的站。沒有資料就明白標示。</p>
+            <p class="lang-zh">擺脫各家尖離峰、假日、按度或按分鐘的複雜計費規則，一鍵幫你找到最便宜費率。不管找最近、找最便宜，用最快的速度找到你需要的充電站。</p>
             <p class="lang-en">Peak hours, holidays, per-kWh or per-minute—shown as the rate that applies right now. Find nearby or cheaper chargers at speed, so you get to the stop you want faster.</p>
           </article>
           <article class="pillar">
@@ -535,7 +543,7 @@
           <article class="pillar">
             <div class="pillar-rule" aria-hidden="true"></div>
             <h3>
-              <span class="lang-zh">等電有得逛</span>
+              <span class="lang-zh">等充電好玩有得逛</span>
               <span class="lang-en">Something to do while you charge</span>
             </h3>
             <p class="lang-zh">我們持續追社群上最新、最熱門的美食、咖啡、景點與限時活動，盡量不漏接。充電這段時間，剛好拿來逛。</p>
@@ -556,23 +564,23 @@
             <span class="lang-zh">長途怎麼充？讓 AI 幫你排</span>
             <span class="lang-en">Long drive? Let AI plan the charge stops</span>
           </h2>
-          <p class="section-lead lang-zh">在「AI 幫我排」告訴它目的地與電量，就會自動找出最合適的充電站——連充電時間與抵達電量一併想好，並把社群熱點無縫排進停靠。省錢、省時或好逛，你選方向，細節交給 AI。Tesla 授權後可自動讀取電量，確認路線也能直接推到車機導航；其它車型走 Google 地圖 → CarPlay。</p>
+          <p class="section-lead lang-zh">在「AI 幫我排」告訴它目的地與抵達電量，就會自動找出最合適的充電規劃——連充電時間與抵達電量一併想好，並把社群熱點無縫排進停靠。省錢、省時或好逛，你選方向，細節交給 AI。Tesla 授權後可自動讀取電量，確認路線也能直接推到車機導航；其它車型走 Google 地圖 → CarPlay。</p>
           <p class="section-lead lang-en">In “AI plan my charge,” tell it where you’re going and how much battery you have. It picks the right chargers—including charge time and arrival battery—and folds trending hotspots into the stops. You choose the vibe; AI handles the plan. On Tesla, authorize once to sync battery and send the finished route to in-car navigation; other EVs stay on Google Maps → CarPlay.</p>
           <ul>
             <li class="lang-zh">AI 自動選站，連充電時間與抵達電量一起規劃</li>
             <li class="lang-en">AI chooses chargers and plans charge time plus arrival battery</li>
-            <li class="lang-zh">熱點與充電停靠一次排好；好逛可滑看多個方案再決定</li>
+            <li class="lang-zh">熱點與充電停靠一次排好；可滑看多個方案再決定</li>
             <li class="lang-en">Hotspots and charge stops planned together; swipe browse options before you commit</li>
             <li class="lang-zh">Tesla 可自動讀電量、把路線推到車機導航；其它車型用 Google 地圖 → CarPlay</li>
             <li class="lang-en">Tesla: sync battery and send the route to in-car navigation; others: Google Maps → CarPlay</li>
-            <li class="lang-zh">確認後才加入路線，規劃省時不費力</li>
+            <li class="lang-zh">確認後加入路線，規劃省時不費力</li>
             <li class="lang-en">Add to your route only when you’re ready—less effort, more trip</li>
           </ul>
           <div class="shots" aria-label="App screenshots">
             <figure class="shot">
               <div class="phone">
-                <img class="shot-zh" src="assets/screens/zh/home.jpg" alt="Zestop 首頁：找最近／找最便宜" width="900" height="1950" loading="lazy" />
-                <img class="shot-en" src="assets/screens/en/home.jpg" alt="Zestop home: Nearest / Cheapest" width="900" height="1950" loading="lazy" />
+                <img class="shot-zh" src="assets/screens/zh/home.jpg" alt="Zestop 首頁：找最近／找最便宜" width="900" height="1950" loading="lazy">
+                <img class="shot-en" src="assets/screens/en/home.jpg" alt="Zestop home: Nearest / Cheapest" width="900" height="1950" loading="lazy">
               </div>
               <figcaption>
                 <span class="lang-zh">首頁 · 找站</span>
@@ -581,8 +589,8 @@
             </figure>
             <figure class="shot">
               <div class="phone">
-                <img class="shot-zh" src="assets/screens/zh/route.jpg" alt="Zestop 路徑規劃與抵達電量" width="900" height="1950" loading="lazy" />
-                <img class="shot-en" src="assets/screens/en/route.jpg" alt="Zestop route planner with arrival battery" width="900" height="1950" loading="lazy" />
+                <img class="shot-zh" src="assets/screens/zh/route.jpg" alt="Zestop 路徑規劃與抵達電量" width="900" height="1950" loading="lazy">
+                <img class="shot-en" src="assets/screens/en/route.jpg" alt="Zestop route planner with arrival battery" width="900" height="1950" loading="lazy">
               </div>
               <figcaption>
                 <span class="lang-zh">路徑 · 抵達電量</span>
@@ -591,7 +599,7 @@
             </figure>
             <figure class="shot">
               <div class="phone">
-                <img class="shot-zh" src="assets/screens/zh/vehicle.jpg" alt="Zestop 車輛與電量設定" width="900" height="1950" loading="lazy" />
+                <img class="shot-zh" src="assets/screens/zh/vehicle.jpg" alt="Zestop 車輛與電量設定" width="900" height="1950" loading="lazy">
                 <div class="shot-en shot-empty-inner" aria-hidden="true" style="min-height:18rem;color:var(--muted);font-size:0.85rem;padding:1rem">EN screenshot soon</div>
               </div>
               <figcaption>
@@ -611,14 +619,14 @@
           <span class="lang-en">Features</span>
         </p>
         <h2 class="section-title">
-          <span class="lang-zh">一趟行程，從找站到上車導航</span>
+          <span class="lang-zh">一趟行程，從找充電站到上車導航</span>
           <span class="lang-en">From finding a charger to CarPlay</span>
         </h2>
         <div class="list-grid">
           <article>
             <h3 class="lang-zh">找最近／找最便宜</h3>
             <h3 class="lang-en">Find nearby / Find cheaper</h3>
-            <p class="lang-zh">用最快的速度找到你想去的充電站，並看懂此刻價格。</p>
+            <p class="lang-zh">用最快的速度找到你需要的充電站，並看懂此刻價格。</p>
             <p class="lang-en">Get to the charger you want faster—with the price that applies now.</p>
           </article>
           <article>
@@ -630,7 +638,7 @@
           <article>
             <h3 class="lang-zh">熱點優先</h3>
             <h3 class="lang-en">Hotspot-first</h3>
-            <p class="lang-zh">社群上最新最熱的美食、咖啡、景點、限時活動，旁邊就能充。可篩「親子友善」「寵物友善」，盡量不漏接。</p>
+            <p class="lang-zh">社群上最新最熱的美食、咖啡、景點、限時活動，旁邊就能充。還可篩選「親子友善」、「寵物友善」，各種需求一次滿足。</p>
             <p class="lang-en">The latest food, coffee, sights, and limited-time spots—with a charger nearby. Filter for family-friendly or pet-friendly stops.</p>
           </article>
           <article>
@@ -687,7 +695,7 @@
           <article>
             <h3 class="lang-zh">帶小孩或毛孩出遊</h3>
             <h3 class="lang-en">Trips with kids or pets</h3>
-            <p class="lang-zh">熱點可篩親子友善、寵物友善，充完電順便找到適合走走的地方。</p>
+            <p class="lang-zh">熱點可篩選親子友善、寵物友善，充完電順便找到適合走走的地方。</p>
             <p class="lang-en">Filter hotspots for family-friendly or pet-friendly places—so charging stops work for kids and pets too.</p>
           </article>
           <article>
@@ -706,7 +714,7 @@
           <span class="lang-zh">不綁品牌，行程才是重點</span>
           <span class="lang-en">Not locked to a brand. Built for the trip.</span>
         </h2>
-        <p class="lang-zh">Zestop 不綁車廠、不綁單一充電品牌。我們追社群上最新最熱的美食、咖啡、景點與限時活動，並中立呈現此刻價格與站點選項——幫你最快找到想去的站，也讓等電變成值得逛的一站。不是推某一家的樁，是把行程一次排好。</p>
+        <p class="lang-zh">Zestop 不綁車廠、不綁單一充電品牌。我們追社群上最新最熱的美食、咖啡、景點與限時活動，並中立呈現此刻價格與站點選項——幫你最快找到想去的站，也讓充電變成值得逛的一站。不是推某一家的充電樁，是把行程一次排好。</p>
         <p class="lang-en">Zestop isn’t locked to one automaker or one charging network. We track trending food, coffee, sights, and limited-time spots, and show prices neutrally—so you find the charger you want faster, and waiting becomes a stop worth making.</p>
       </div>
     </section>
@@ -714,7 +722,7 @@
     <section class="cta-band" id="download">
       <div class="wrap">
         <h2 class="section-title">
-          <span class="lang-zh">排下一趟，心裡有譜的路</span>
+          <span class="lang-zh">排一趟，心裡有譜的行程</span>
           <span class="lang-en">Plan the next drive with fewer surprises</span>
         </h2>
         <p class="section-lead">
@@ -722,8 +730,7 @@
           <span class="lang-en">Open Zestop and let AI plan charging and hotspots. A stop for zest.</span>
         </p>
         <div class="hero-cta">
-          <!-- Replace href with App Store URL when ready -->
-          <a class="btn btn-primary" href="https://apps.apple.com/" rel="noopener">
+          <a class="btn btn-primary" href="https://apps.apple.com/tw/app/zestop/id6832481196" rel="noopener">
             <span class="lang-zh">前往 App Store 下載</span>
             <span class="lang-en">Get it on the App Store</span>
           </a>
@@ -738,12 +745,12 @@
 
   <footer>
     <div class="wrap">
-      <img class="foot-brand" src="assets/Zestop_logo_transparent.svg" alt="Zestop" width="160" height="80" />
+      <img class="foot-brand" src="assets/Zestop_logo_transparent.svg" alt="Zestop" width="160" height="80">
       <strong>
         <span class="lang-zh">每一次停靠，都值得且好玩。</span>
         <span class="lang-en">A stop for zest.</span>
       </strong>
-      <p class="lang-zh">費率與站點資料持續擴充中，目前以主要營運商為主。實際價格與空位請以現場與營運商為準。耗電與充電時間為估算，僅供規劃參考。</p>
+      <p class="lang-zh">費率與站點資料持續擴充中。實際價格與空位請以現場與營運商為準。耗電與充電時間為估算，僅供規劃參考。</p>
       <p class="lang-en">Station and tariff coverage is expanding and currently focuses on major operators. Always confirm price and availability on site. Battery and charging times are estimates.</p>
       <p>© Zestop</p>
     </div>
@@ -763,6 +770,12 @@
     }
     btnZh.addEventListener("click", () => setLang("zh-Hant"));
     btnEn.addEventListener("click", () => setLang("en"));
+    if (new URLSearchParams(location.search).has("edit")) {
+      const s = document.createElement("script");
+      s.src = "assets/copy-edit.js";
+      document.body.appendChild(s);
+    }
   </script>
-</body>
-</html>
+
+
+</body></html>

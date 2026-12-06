@@ -1,1 +1,5 @@
 .DS_Store
+
+# Local copy editor (not for Pages)
+edit_server.py
+assets/copy-edit.js
