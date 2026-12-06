@@ -64,15 +64,26 @@
       text-decoration: none;
       cursor: pointer;
     }
+    .btn-secondary {
+      margin-top: 10px;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid rgba(196, 92, 38, 0.35);
+    }
+    .btn[hidden] { display: none; }
   </style>
 </head>
 <body>
   <main class="card">
     <h1 class="brand">Zestop</h1>
     <p class="lead">朋友請你一起用</p>
-    <p class="status" id="status">正在開啟…</p>
+    <p class="status" id="status">正在準備…</p>
     <a class="btn" id="store" href="https://apps.apple.com/tw/app/zestop/id6832481196">前往 App Store</a>
+    <a class="btn btn-secondary" id="openApp" hidden href="#">已安裝？開啟 App</a>
   </main>
+  <script>
+    window.ZESTOP_SUPABASE_ANON_KEY = window.ZESTOP_SUPABASE_ANON_KEY || "sb_publishable_JuGqB8PN6r1x5s2Ldn8_6w_53cNlQYR";
+  </script>
   <script src="../supabase-anon.js"></script>
   <script>
     (function () {
@@ -93,6 +104,7 @@
       var code = codeFromLocation();
       var statusEl = document.getElementById("status");
       var storeEl = document.getElementById("store");
+      var openEl = document.getElementById("openApp");
 
       document.addEventListener("visibilitychange", function () {
         if (document.hidden) leftPage = true;
@@ -125,7 +137,7 @@
         redirected = true;
         statusEl.textContent = "正在前往 App Store…";
         try {
-          if (code && navigator.clipboard) {
+          if (code && navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText("zestop-ref:" + code);
           }
         } catch (_) {}
@@ -134,24 +146,30 @@
 
       storeEl.addEventListener("click", function () {
         try {
-          if (code && navigator.clipboard) {
+          if (code && navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText("zestop-ref:" + code);
           }
         } catch (_) {}
       });
 
-      function tryOpenAppThenStore() {
+      function boot() {
         if (!code) {
           statusEl.textContent = "連結無效，請改從 App Store 下載";
           return;
         }
-        statusEl.textContent = "正在開啟…";
-        // Installed users: custom scheme. Uninstalled: timeout → App Store.
-        location.href = "zestop://ref/" + code;
-        setTimeout(goStore, 1000);
+
+        openEl.hidden = false;
+        openEl.href = "zestop://ref/" + code;
+        statusEl.textContent = "安裝後會自動套用推薦";
+
+        // Do NOT navigate top-level to zestop:// — browsers/LINE show “連結無效”.
+        // Installed users tap「開啟 App」; new users auto-go App Store after click is recorded.
+        recordClick().finally(function () {
+          setTimeout(goStore, 900);
+        });
       }
 
-      recordClick().finally(tryOpenAppThenStore);
+      boot();
     })();
   </script>
 </body>
