@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zestop</title>
+  <meta name="robots" content="noindex" />
+  <style>
+    :root {
+      --ink: #2c2621;
+      --muted: #7a6e64;
+      --bg: #f3efe8;
+      --accent: #c45c26;
+      --surface: #fffcf7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+      background: radial-gradient(1200px 600px at 50% -10%, #fff7ee, var(--bg));
+      color: var(--ink);
+      padding: 24px;
+    }
+    .card {
+      width: min(420px, 100%);
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 12px 40px rgba(44, 38, 33, 0.08);
+    }
+    .brand {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin: 0 0 8px;
+    }
+    .lead {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .status {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1 class="brand">Zestop</h1>
+    <p class="lead">朋友請你一起用</p>
+    <p class="status" id="status">正在開啟…</p>
+    <a class="btn" id="store" href="https://apps.apple.com/tw/app/zestop/id6832481196">前往 App Store</a>
+  </main>
+  <script src="../supabase-anon.js"></script>
+  <script>
+    (function () {
+      var APP_STORE = "https://apps.apple.com/tw/app/zestop/id6832481196";
+      var EDGE = "https://qbpcypnqonxvsvkclwpv.supabase.co/functions/v1/membership";
+      var redirected = false;
+      var leftPage = false;
+
+      function codeFromLocation() {
+        var params = new URLSearchParams(location.search);
+        var c = (params.get("c") || params.get("code") || "").trim().toUpperCase();
+        if (/^[A-HJ-NP-Z2-9]{8}$/.test(c)) return c;
+        var hash = (location.hash || "").replace(/^#/, "").trim().toUpperCase();
+        if (/^[A-HJ-NP-Z2-9]{8}$/.test(hash)) return hash;
+        return "";
+      }
+
+      var code = codeFromLocation();
+      var statusEl = document.getElementById("status");
+      var storeEl = document.getElementById("store");
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) leftPage = true;
+      });
+      window.addEventListener("pagehide", function () { leftPage = true; });
+
+      async function recordClick() {
+        if (!code) return;
+        var key = window.ZESTOP_SUPABASE_ANON_KEY || "";
+        try {
+          await fetch(EDGE, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": key,
+              "Authorization": "Bearer " + key
+            },
+            body: JSON.stringify({
+              action: "referral_click",
+              code: code,
+              ua: navigator.userAgent || ""
+            }),
+            keepalive: true
+          });
+        } catch (_) {}
+      }
+
+      function goStore() {
+        if (redirected || leftPage) return;
+        redirected = true;
+        statusEl.textContent = "正在前往 App Store…";
+        try {
+          if (code && navigator.clipboard) {
+            navigator.clipboard.writeText("zestop-ref:" + code);
+          }
+        } catch (_) {}
+        location.href = APP_STORE;
+      }
+
+      storeEl.addEventListener("click", function () {
+        try {
+          if (code && navigator.clipboard) {
+            navigator.clipboard.writeText("zestop-ref:" + code);
+          }
+        } catch (_) {}
+      });
+
+      function tryOpenAppThenStore() {
+        if (!code) {
+          statusEl.textContent = "連結無效，請改從 App Store 下載";
+          return;
+        }
+        statusEl.textContent = "正在開啟…";
+        // Installed users: custom scheme. Uninstalled: timeout → App Store.
+        location.href = "zestop://ref/" + code;
+        setTimeout(goStore, 1000);
+      }
+
+      recordClick().finally(tryOpenAppThenStore);
+    })();
+  </script>
+</body>
+</html>
